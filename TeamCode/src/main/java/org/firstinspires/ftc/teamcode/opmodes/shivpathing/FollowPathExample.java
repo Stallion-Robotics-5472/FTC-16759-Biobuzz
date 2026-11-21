@@ -50,7 +50,7 @@ public class FollowPathExample extends LinearOpMode {
                 new Translation2d(30, 50)))
                 .setConstantHeading(Math.toRadians(90));
 
-        PathChain chain = new PathChain(s, straight);
+        PathChain chain = new PathChain(s);
 
         telemetry.addLine("Path follower ready. Press play.");
         telemetry.update();

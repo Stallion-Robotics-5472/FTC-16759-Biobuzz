@@ -45,8 +45,8 @@ public final class VisionConstants {
      * The sample defaults below are for goBILDA's reference build; measure and
      * replace them for your robot.
      */
-    public static final double PINPOINT_X_OFFSET = -64.5;
-    public static final double PINPOINT_Y_OFFSET = -77.23;
+    public static final double PINPOINT_X_OFFSET = -76.53;
+    public static final double PINPOINT_Y_OFFSET = -64.54;
     /**
      * The unit the two offsets above are written in. Change this if you measured
      * in millimetres -- the numbers and this constant must agree.
@@ -59,9 +59,9 @@ public final class VisionConstants {
 
     /** Direction each pod counts. Flip these if a pod reads backwards. */
     public static final GoBildaPinpointDriver.EncoderDirection PINPOINT_X_DIRECTION =
-            GoBildaPinpointDriver.EncoderDirection.REVERSED;
-    public static final GoBildaPinpointDriver.EncoderDirection PINPOINT_Y_DIRECTION =
             GoBildaPinpointDriver.EncoderDirection.FORWARD;
+    public static final GoBildaPinpointDriver.EncoderDirection PINPOINT_Y_DIRECTION =
+            GoBildaPinpointDriver.EncoderDirection.REVERSED;
 
     // ---------------------------------------------------------------------
     // Limelight 3A configuration.

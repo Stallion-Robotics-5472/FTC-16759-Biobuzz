@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems.scrimbot;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.lib.command.Command;
 
 import java.util.function.BooleanSupplier;
@@ -11,21 +12,22 @@ public class ShootCommand extends Command {
     ScrimShooterSubsys shooter;
     double open;
     double closed;
-    double targetRPM = 1128;
+    double target = 1130;
     BooleanSupplier requested;
     BooleanSupplier trimDown;
     BooleanSupplier trimUp;
     boolean lastTrimDown = false;
     boolean lastTrimUp = false;
     ElapsedTime timer = new ElapsedTime();
-
+    BooleanSupplier aligned;
     public ShootCommand(ScrimIntakeSubsys intake,
                         ScrimShooterSubsys shooter,
                         double open,
                         double closed,
                         BooleanSupplier requested,
                         BooleanSupplier trimDown,
-                        BooleanSupplier trimUp) {
+                        BooleanSupplier trimUp,
+                        BooleanSupplier aligned) {
         this.intake = intake;
         this.shooter = shooter;
         this.open = open;
@@ -33,6 +35,7 @@ public class ShootCommand extends Command {
         this.requested = requested;
         this.trimDown = trimDown;
         this.trimUp = trimUp;
+        this.aligned = aligned;
 
         addRequirements(intake, shooter);
         withName("Shoot");
@@ -40,18 +43,15 @@ public class ShootCommand extends Command {
 
     @Override
     public void initialize() {
-        shooter.setGate(closed);
-        shooter.setTPS(0);
-        timer.reset();
+        shooter.setTPS(target);
     }
 
     @Override
     public void execute() {
-        shooter.setTPS(targetRPM);
         trim();
         shooter.setGate(open);
 
-        if (timer.milliseconds() > 2500){
+        if (shooter.getShooter().isReady() && aligned.getAsBoolean()){
             intake.setIntake(1);
         }
     }
@@ -59,14 +59,19 @@ public class ShootCommand extends Command {
     @Override
     public void end(boolean interrupted) {
         shooter.setGate(closed);
-        shooter.setTPS(0);
     }
 
     private void trim() {
         if (trimUp.getAsBoolean() && !lastTrimUp) {
-            targetRPM += 50;
+            target += 50;
         } else if (trimDown.getAsBoolean() && !lastTrimDown) {
-            targetRPM -= 50;
+            target -= 50;
         }
+    }
+
+    public void addTelemetry(Telemetry telemetry){
+        telemetry.addData("Aligned", aligned.getAsBoolean());
+        telemetry.addData("Spun Up", shooter.getShooter().isReady());
+        telemetry.addData("Target", target);
     }
 }

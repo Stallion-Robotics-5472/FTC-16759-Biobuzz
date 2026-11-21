@@ -50,7 +50,6 @@ import java.util.function.Supplier;
 public class AimAndShootCommand extends Command {
 
     private final DriveSubsystem drive;
-    private final ShooterSubsystem shooter;
     private final DoubleSupplier driverForward;
     private final DoubleSupplier driverLeft;
     private final Supplier<Alliance> alliance;
@@ -66,7 +65,6 @@ public class AimAndShootCommand extends Command {
 
     /**
      * @param drive the drivetrain; this command takes over its heading.
-     * @param shooter the shooter.
      * @param driverForward driver's forward stick, [-1, 1]. Translation stays
      *     with the driver throughout.
      * @param driverLeft driver's left stick, [-1, 1].
@@ -75,27 +73,27 @@ public class AimAndShootCommand extends Command {
      *     spin-up happen regardless, so the shot is ready the instant it is asked
      *     for.
      */
-    public AimAndShootCommand(DriveSubsystem drive, ShooterSubsystem shooter,
+    public AimAndShootCommand(DriveSubsystem drive,
                               DoubleSupplier driverForward, DoubleSupplier driverLeft,
                               Supplier<Alliance> alliance, BooleanSupplier fireRequested) {
-        this(drive, shooter, driverForward, driverLeft, alliance, fireRequested, true,
+        this(drive, driverForward, driverLeft, alliance, fireRequested, true,
                 ShootingConstants.newGoalSelector());
     }
 
     /** As above, sharing a GoalSelector so the OpMode can read or override it. */
-    public AimAndShootCommand(DriveSubsystem drive, ShooterSubsystem shooter,
+    public AimAndShootCommand(DriveSubsystem drive,
                               DoubleSupplier driverForward, DoubleSupplier driverLeft,
                               Supplier<Alliance> alliance, BooleanSupplier fireRequested,
                               GoalSelector goalSelector) {
-        this(drive, shooter, driverForward, driverLeft, alliance, fireRequested, true,
+        this(drive, driverForward, driverLeft, alliance, fireRequested, true,
                 goalSelector);
     }
 
-    public AimAndShootCommand(DriveSubsystem drive, ShooterSubsystem shooter,
+    public AimAndShootCommand(DriveSubsystem drive,
                               DoubleSupplier driverForward, DoubleSupplier driverLeft,
                               Supplier<Alliance> alliance, BooleanSupplier fireRequested,
                               boolean allowFeed, GoalSelector goalSelector) {
-        this(drive, shooter, driverForward, driverLeft, alliance, fireRequested,
+        this(drive, driverForward, driverLeft, alliance, fireRequested,
                 allowFeed, new GoalTargetSource(goalSelector,
                         drive.getLocalization()::getVisibleTagIds));
     }
@@ -107,19 +105,18 @@ public class AimAndShootCommand extends Command {
      * at instead of at a goal from the table -- no goal coordinates, and no reliance
      * on the field pose being right.
      */
-    public AimAndShootCommand(DriveSubsystem drive, ShooterSubsystem shooter,
+    public AimAndShootCommand(DriveSubsystem drive,
                               DoubleSupplier driverForward, DoubleSupplier driverLeft,
                               Supplier<Alliance> alliance, BooleanSupplier fireRequested,
                               boolean allowFeed, TargetSource targetSource) {
         this.targetSource = targetSource;
         this.drive = drive;
-        this.shooter = shooter;
         this.driverForward = driverForward;
         this.driverLeft = driverLeft;
         this.alliance = alliance;
         this.fireRequested = fireRequested;
         this.allowFeed = allowFeed;
-        addRequirements(drive, shooter);
+        addRequirements(drive);
         withName("AimAndShoot");
     }
 
@@ -151,8 +148,6 @@ public class AimAndShootCommand extends Command {
             // the target used to be, which is worse than not aiming.
             solution = null;
             drive.driveFieldCentric(fieldVector.getX(), fieldVector.getY(), 0.0);
-            shooter.idle();
-            shooter.stopFeeder();
             lastReady = false;
             targetSource.freeze(false);
             return;
@@ -174,15 +169,9 @@ public class AimAndShootCommand extends Command {
 
         // Spin up for the EFFECTIVE distance -- the distance the shot actually
         // has to cover given the robot's motion, not the straight-line distance.
-        shooter.setShotFrom(target.map, solution.effectiveDistanceInches);
 
         lastReady = isReadyToFire();
         boolean feeding = allowFeed && lastReady && fireRequested.getAsBoolean();
-        if (feeding) {
-            shooter.runFeeder();
-        } else {
-            shooter.stopFeeder();
-        }
 
         // Never let the target change out from under a shot in progress.
         targetSource.freeze(feeding);
@@ -194,7 +183,6 @@ public class AimAndShootCommand extends Command {
             return false;
         }
         return solution.canShootFrom(drive.getPose().getHeading())
-                && shooter.atSpeed()
                 && isPoseTrustworthy();
     }
 
@@ -219,8 +207,6 @@ public class AimAndShootCommand extends Command {
 
     @Override
     public void end(boolean interrupted) {
-        shooter.stopFeeder();
-        shooter.idle();
         drive.stop();
         targetSource.freeze(false);
     }
@@ -280,10 +266,6 @@ public class AimAndShootCommand extends Command {
             return String.format("turning (%.1f deg off, need %.1f)",
                     Math.toDegrees(solution.headingErrorFrom(drive.getPose().getHeading())),
                     Math.toDegrees(solution.headingToleranceRadians));
-        }
-        if (!shooter.atSpeed()) {
-            return String.format("spinning up (%.0f / %.0f rpm)",
-                    shooter.getFlywheelRpm(), shooter.getFlywheelSetpointRpm());
         }
         return "READY";
     }

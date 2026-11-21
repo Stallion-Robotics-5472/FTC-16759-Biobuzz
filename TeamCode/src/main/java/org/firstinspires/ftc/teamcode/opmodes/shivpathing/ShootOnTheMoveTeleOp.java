@@ -132,7 +132,7 @@ public class ShootOnTheMoveTeleOp extends CommandOpMode {
                         drive.getLocalization()::getFiducials),
                 START_AIM_MODE);
         aimAndShoot = new AimAndShootCommand(
-                drive, shooter,
+                drive,
                 () -> -gamepad1.left_stick_y * (gamepad1.right_bumper ? SLOW_SCALE : 1.0),
                 () -> -gamepad1.left_stick_x * (gamepad1.right_bumper ? SLOW_SCALE : 1.0),
                 () -> alliance,

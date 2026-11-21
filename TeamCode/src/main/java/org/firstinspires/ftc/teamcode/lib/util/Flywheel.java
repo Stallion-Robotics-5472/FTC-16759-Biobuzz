@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.lib.util;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
@@ -9,21 +10,27 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class Flywheel {
     DcMotorEx shooter;
-    PowerRamper ramper = new PowerRamper(500);
     double target = 0;
     double stopBoostRange;
     double error = 0;
     double kP;
     double kD;
     double kF;
-    public Flywheel(HardwareMap hardwareMap, String name, double target, double kP, double kD, double kF, double stopBoostRange){
+    public Flywheel(HardwareMap hardwareMap,
+                    String name,
+                    double kP,
+                    double kD,
+                    double kF,
+                    double stopBoostRange,
+                    boolean reverse){
         shooter = hardwareMap.get(DcMotorEx.class, name);
 
         shooter.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
                 new PIDFCoefficients(kP, 0, kD, kF));
 
-        this.target = target;
+        shooter.setDirection(reverse ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
+
         this.kP = kP;
         this.kD = kD;
         this.kF = kF;
@@ -59,5 +66,8 @@ public class Flywheel {
         telemetry.addData("kP", this.kP);
         telemetry.addData("kD", this.kD);
         telemetry.addData("kF", this.kF);
+    }
+    public boolean isReady(){
+        return Math.abs(target - shooter.getVelocity()) < 20;
     }
 }

@@ -1,38 +1,38 @@
 package org.firstinspires.ftc.teamcode.subsystems.scrimbot;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.lib.command.SubsystemBase;
+import org.firstinspires.ftc.teamcode.lib.util.Flywheel;
 
 public class ScrimShooterSubsys extends SubsystemBase {
-    DcMotorEx shooter;
+    Flywheel shooter;
     Servo gate;
-    Telemetry telemetry;
 
-    public ScrimShooterSubsys(HardwareMap hardwareMap, Telemetry telemetry){
-        shooter = hardwareMap.get(DcMotorEx.class, "shooter");
+    public ScrimShooterSubsys(HardwareMap hardwareMap){
+        shooter = new Flywheel(hardwareMap,
+                "shooter",
+                250,
+                0.24,
+                20,
+                200,
+                false);
         gate = hardwareMap.get(Servo.class, "gate");
-//        shooter.setDirection(DcMotorSimple.Direction.REVERSE);
-        shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
-                new PIDFCoefficients(500, 0, 0.12, 0));
-        this.telemetry = telemetry;
     }
 
     @Override
     public void periodic() {
     }
 
-    public void setTPS(double TPS){ shooter.setVelocity(TPS); }
+    public void setTPS(double TPS){ shooter.setTPS(TPS); }
     public void setGate(double pos){ gate.setPosition(pos); }
-    public DcMotorEx getShooter(){ return shooter; }
     public Servo getGate(){ return gate; }
+    public Flywheel getShooter(){ return shooter; }
     public void addTelemetry(Telemetry telemetry){
-            telemetry.addData("velocity", shooter.getVelocity());
+            shooter.addTelemetry(telemetry);
     }
-    public void stop() { shooter.setVelocity(0); }
+    public void stop() { shooter.setTPS(0); }
 }
