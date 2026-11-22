@@ -39,7 +39,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-import org.firstinspires.ftc.teamcode.pathing.PathConstants;
+import org.firstinspires.ftc.teamcode.lib.pathing.PathConstants;
 
 @TeleOp(name = "Drivetrain Direction Check", group = "Setup")
 public class DrivetrainDirectionCheck extends LinearOpMode {

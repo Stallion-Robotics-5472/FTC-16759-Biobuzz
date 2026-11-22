@@ -68,6 +68,6 @@ public class Flywheel {
         telemetry.addData("kF", this.kF);
     }
     public boolean isReady(){
-        return Math.abs(target - shooter.getVelocity()) < 20;
+        return Math.abs(target - shooter.getVelocity()) < 40;
     }
 }

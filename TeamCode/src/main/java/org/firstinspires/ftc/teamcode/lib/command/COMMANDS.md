@@ -232,7 +232,7 @@ it is iterating.
 [`ShootOnTheMoveTeleOp`](../../opmodes/ShootOnTheMoveTeleOp.java) is the
 reference: two subsystems, a default drive command, a default shooter idle
 command, an aim-and-shoot command bound to a held bumper, and trim bound to the
-dpad. See [`../../shooting/SHOOTING.md`](../../shooting/SHOOTING.md) for what it
+dpad. See [`../../shooting/SHOOTING.md`](../shooting/SHOOTING.md) for what it
 is doing.
 
 ## Moving to SolversLib later

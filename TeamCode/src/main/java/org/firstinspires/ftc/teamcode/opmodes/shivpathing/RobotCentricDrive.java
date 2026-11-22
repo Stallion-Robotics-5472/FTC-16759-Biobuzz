@@ -22,7 +22,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.lib.geometry.Pose2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Rotation2d;
-import org.firstinspires.ftc.teamcode.pathing.MecanumDrivetrain;
+import org.firstinspires.ftc.teamcode.lib.pathing.MecanumDrivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.localization.Localization;
 
 @TeleOp(name = "Robot-Centric Mecanum Drive", group = "Drive")

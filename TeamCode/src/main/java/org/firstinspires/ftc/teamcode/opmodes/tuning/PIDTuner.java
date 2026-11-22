@@ -22,7 +22,7 @@ public class PIDTuner extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
-        shooter = new Flywheel(hardwareMap, "shooter", target, kP, kD, kF, stopBoostRange);
+        shooter = new Flywheel(hardwareMap, "shooter", kP, kD, kF, stopBoostRange, false);
         intake = hardwareMap.get(DcMotor.class, "intake");
         intake.setDirection(DcMotorSimple.Direction.REVERSE);
 

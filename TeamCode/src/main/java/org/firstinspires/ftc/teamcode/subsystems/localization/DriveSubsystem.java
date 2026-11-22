@@ -24,11 +24,11 @@ import org.firstinspires.ftc.teamcode.lib.geometry.Pose2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Rotation2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Translation2d;
 import org.firstinspires.ftc.teamcode.lib.util.RobotClock;
-import org.firstinspires.ftc.teamcode.pathing.Alliance;
-import org.firstinspires.ftc.teamcode.pathing.MecanumDrivetrain;
-import org.firstinspires.ftc.teamcode.pathing.PIDFController;
-import org.firstinspires.ftc.teamcode.pathing.PathConstants;
-import org.firstinspires.ftc.teamcode.shooting.AimLogic;
+import org.firstinspires.ftc.teamcode.lib.pathing.Alliance;
+import org.firstinspires.ftc.teamcode.lib.pathing.MecanumDrivetrain;
+import org.firstinspires.ftc.teamcode.lib.pathing.PIDFController;
+import org.firstinspires.ftc.teamcode.lib.pathing.PathConstants;
+import org.firstinspires.ftc.teamcode.lib.shooting.AimLogic;
 
 public class DriveSubsystem extends SubsystemBase {
 

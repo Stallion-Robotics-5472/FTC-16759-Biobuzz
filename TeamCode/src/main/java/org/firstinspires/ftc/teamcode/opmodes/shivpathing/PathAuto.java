@@ -23,11 +23,11 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.lib.geometry.Pose2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Rotation2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Translation2d;
-import org.firstinspires.ftc.teamcode.pathing.BezierCurve;
-import org.firstinspires.ftc.teamcode.pathing.Follower;
-import org.firstinspires.ftc.teamcode.pathing.MecanumDrivetrain;
-import org.firstinspires.ftc.teamcode.pathing.Path;
-import org.firstinspires.ftc.teamcode.pathing.PathChain;
+import org.firstinspires.ftc.teamcode.lib.pathing.BezierCurve;
+import org.firstinspires.ftc.teamcode.lib.pathing.Follower;
+import org.firstinspires.ftc.teamcode.lib.pathing.MecanumDrivetrain;
+import org.firstinspires.ftc.teamcode.lib.pathing.Path;
+import org.firstinspires.ftc.teamcode.lib.pathing.PathChain;
 import org.firstinspires.ftc.teamcode.subsystems.localization.Localization;
 
 @Autonomous(name = "Path Auto", group = "Auto")

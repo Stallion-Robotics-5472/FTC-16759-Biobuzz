@@ -24,11 +24,11 @@
 package org.firstinspires.ftc.teamcode.lib.command.commands;
 
 import org.firstinspires.ftc.teamcode.lib.command.Command;
-import org.firstinspires.ftc.teamcode.pathing.Follower;
-import org.firstinspires.ftc.teamcode.pathing.PathChain;
-import org.firstinspires.ftc.teamcode.shooting.AimAtTargetHeading;
-import org.firstinspires.ftc.teamcode.shooting.AimSolution;
-import org.firstinspires.ftc.teamcode.shooting.TargetSource;
+import org.firstinspires.ftc.teamcode.lib.pathing.Follower;
+import org.firstinspires.ftc.teamcode.lib.pathing.PathChain;
+import org.firstinspires.ftc.teamcode.lib.shooting.AimAtTargetHeading;
+import org.firstinspires.ftc.teamcode.lib.shooting.AimSolution;
+import org.firstinspires.ftc.teamcode.lib.shooting.TargetSource;
 import org.firstinspires.ftc.teamcode.subsystems.localization.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.localization.ShooterSubsystem;
 

@@ -34,8 +34,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.lib.geometry.Pose2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Rotation2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Translation2d;
-import org.firstinspires.ftc.teamcode.pathing.Alliance;
-import org.firstinspires.ftc.teamcode.pathing.MecanumDrivetrain;
+import org.firstinspires.ftc.teamcode.lib.pathing.Alliance;
+import org.firstinspires.ftc.teamcode.lib.pathing.MecanumDrivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.localization.Localization;
 
 @TeleOp(name = "Field-Centric Mecanum Drive", group = "Drive")

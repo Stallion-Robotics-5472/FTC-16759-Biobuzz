@@ -18,10 +18,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.lib.command.SubsystemBase;
-import org.firstinspires.ftc.teamcode.shooting.ShooterMap;
-import org.firstinspires.ftc.teamcode.shooting.ShooterSetpoint;
+import org.firstinspires.ftc.teamcode.lib.shooting.ShooterMap;
+import org.firstinspires.ftc.teamcode.lib.shooting.ShooterSetpoint;
 import org.firstinspires.ftc.teamcode.lib.util.RobotClock;
-import org.firstinspires.ftc.teamcode.shooting.ShootingConstants;
+import org.firstinspires.ftc.teamcode.lib.shooting.ShootingConstants;
 
 public class ShooterSubsystem extends SubsystemBase {
 

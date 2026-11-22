@@ -16,11 +16,11 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.lib.geometry.Pose2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Rotation2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Translation2d;
-import org.firstinspires.ftc.teamcode.pathing.BezierCurve;
-import org.firstinspires.ftc.teamcode.pathing.Follower;
-import org.firstinspires.ftc.teamcode.pathing.MecanumDrivetrain;
-import org.firstinspires.ftc.teamcode.pathing.Path;
-import org.firstinspires.ftc.teamcode.pathing.PathChain;
+import org.firstinspires.ftc.teamcode.lib.pathing.BezierCurve;
+import org.firstinspires.ftc.teamcode.lib.pathing.Follower;
+import org.firstinspires.ftc.teamcode.lib.pathing.MecanumDrivetrain;
+import org.firstinspires.ftc.teamcode.lib.pathing.Path;
+import org.firstinspires.ftc.teamcode.lib.pathing.PathChain;
 import org.firstinspires.ftc.teamcode.subsystems.localization.Localization;
 
 @Autonomous(name = "Follow Path Example", group = "Pathing")
@@ -37,20 +37,20 @@ public class FollowPathExample extends LinearOpMode {
         localization.setStartingPose(start);
 
         // Segment 1: cubic S-curve from (0,0) to (30,30).
-        Path s = new Path(new BezierCurve(
-                new Translation2d(0, 0),
-                new Translation2d(20, 0),
-                new Translation2d(10, 30),
-                new Translation2d(30, 30)))
-                .setLinearHeading(0, Math.toRadians(90));
+//        Path s = new Path(new BezierCurve(
+//                new Translation2d(0, 0),
+//                new Translation2d(20, 0),
+//                new Translation2d(10, 30),
+//                new Translation2d(30, 30)))
+//                .setLinearHeading(0, Math.toRadians(90));
 
         // Segment 2: straight from (30,30) to (30,50), holding 90 degrees.
         Path straight = new Path(new BezierCurve(
-                new Translation2d(30, 30),
-                new Translation2d(30, 50)))
-                .setConstantHeading(Math.toRadians(90));
+                new Translation2d(0, 0),
+                new Translation2d(24, 0)))
+                .setTangentHeading();
 
-        PathChain chain = new PathChain(s);
+        PathChain chain = new PathChain(straight);
 
         telemetry.addLine("Path follower ready. Press play.");
         telemetry.update();

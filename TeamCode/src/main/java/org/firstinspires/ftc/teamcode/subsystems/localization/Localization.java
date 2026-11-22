@@ -43,8 +43,8 @@ import org.firstinspires.ftc.teamcode.lib.geometry.Pose2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Pose3d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Translation2d;
 import org.firstinspires.ftc.teamcode.lib.util.RobotClock;
-import org.firstinspires.ftc.teamcode.pathing.Follower;
-import org.firstinspires.ftc.teamcode.pathing.Localizer;
+import org.firstinspires.ftc.teamcode.lib.pathing.Follower;
+import org.firstinspires.ftc.teamcode.lib.pathing.Localizer;
 
 import java.util.Collections;
 import java.util.List;

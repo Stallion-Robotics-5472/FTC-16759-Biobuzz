@@ -5,7 +5,7 @@ import org.firstinspires.ftc.teamcode.lib.command.CommandClock;
 import org.firstinspires.ftc.teamcode.lib.geometry.Pose2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Rotation2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Translation2d;
-import org.firstinspires.ftc.teamcode.pathing.Alliance;
+import org.firstinspires.ftc.teamcode.lib.pathing.Alliance;
 
 import java.util.function.BiFunction;
 import java.util.function.DoubleSupplier;
@@ -110,7 +110,7 @@ public class AimAtCellCommand extends Command {
 
     @Override
     public void initialize() {
-        drive.resetHeadingController();
+//        drive.resetHeadingController();
         headingErrorRadians = Double.NaN;
         inToleranceSinceSeconds = Double.NaN;
     }

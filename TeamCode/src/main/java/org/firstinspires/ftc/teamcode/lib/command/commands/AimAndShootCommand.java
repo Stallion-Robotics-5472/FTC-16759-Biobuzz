@@ -32,16 +32,15 @@ package org.firstinspires.ftc.teamcode.lib.command.commands;
 
 import org.firstinspires.ftc.teamcode.lib.command.Command;
 import org.firstinspires.ftc.teamcode.lib.geometry.Translation2d;
-import org.firstinspires.ftc.teamcode.pathing.Alliance;
-import org.firstinspires.ftc.teamcode.shooting.AimLogic;
-import org.firstinspires.ftc.teamcode.shooting.AimSolution;
-import org.firstinspires.ftc.teamcode.shooting.Goal;
-import org.firstinspires.ftc.teamcode.shooting.GoalSelector;
-import org.firstinspires.ftc.teamcode.shooting.GoalTargetSource;
-import org.firstinspires.ftc.teamcode.shooting.ShootingConstants;
-import org.firstinspires.ftc.teamcode.shooting.TargetSource;
+import org.firstinspires.ftc.teamcode.lib.pathing.Alliance;
+import org.firstinspires.ftc.teamcode.lib.shooting.AimLogic;
+import org.firstinspires.ftc.teamcode.lib.shooting.AimSolution;
+import org.firstinspires.ftc.teamcode.lib.shooting.Goal;
+import org.firstinspires.ftc.teamcode.lib.shooting.GoalSelector;
+import org.firstinspires.ftc.teamcode.lib.shooting.GoalTargetSource;
+import org.firstinspires.ftc.teamcode.lib.shooting.ShootingConstants;
+import org.firstinspires.ftc.teamcode.lib.shooting.TargetSource;
 import org.firstinspires.ftc.teamcode.subsystems.localization.DriveSubsystem;
-import org.firstinspires.ftc.teamcode.subsystems.localization.ShooterSubsystem;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;

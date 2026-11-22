@@ -48,9 +48,9 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import org.firstinspires.ftc.teamcode.lib.geometry.Pose2d;
 import org.firstinspires.ftc.teamcode.lib.geometry.Rotation2d;
 import org.firstinspires.ftc.teamcode.lib.util.RobotClock;
-import org.firstinspires.ftc.teamcode.pathing.MecanumDrivetrain;
-import org.firstinspires.ftc.teamcode.pathing.PathConstants;
-import org.firstinspires.ftc.teamcode.shooting.ShooterMap;
+import org.firstinspires.ftc.teamcode.lib.pathing.MecanumDrivetrain;
+import org.firstinspires.ftc.teamcode.lib.pathing.PathConstants;
+import org.firstinspires.ftc.teamcode.lib.shooting.ShooterMap;
 import org.firstinspires.ftc.teamcode.subsystems.localization.PinpointOdometry;
 import org.firstinspires.ftc.teamcode.subsystems.localization.ShooterSubsystem;
 
