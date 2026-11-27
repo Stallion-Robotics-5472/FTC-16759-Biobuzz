@@ -10,6 +10,8 @@
  */
 package org.firstinspires.ftc.teamcode.opmodes.shivpathing;
 
+import android.net.TrafficStats;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -33,7 +35,7 @@ public class FollowPathExample extends LinearOpMode {
         Follower follower = new Follower(localization, drivetrain);
 
         // Seed the starting pose (must match where the robot physically starts).
-        Pose2d start = new Pose2d(0, 0, new Rotation2d(0));
+        Pose2d start = new Pose2d(0, 0, Rotation2d.fromDegrees(0));
         localization.setStartingPose(start);
 
         // Segment 1: cubic S-curve from (0,0) to (30,30).
@@ -47,8 +49,18 @@ public class FollowPathExample extends LinearOpMode {
         // Segment 2: straight from (30,30) to (30,50), holding 90 degrees.
         Path straight = new Path(new BezierCurve(
                 new Translation2d(0, 0),
-                new Translation2d(24, 0)))
-                .setTangentHeading();
+                new Translation2d(48, 0)))
+                .setConstantHeading(0);
+        Path turn = new Path(new BezierCurve(
+                new Translation2d(0, 0),
+                new Translation2d(96, 0)))
+                .setLinearHeading(0, Math.toRadians(90));
+        Path curve = new Path(new BezierCurve(
+                new Translation2d(0, 0),
+                new Translation2d(24, 0),
+                new Translation2d(24, 24),
+                new Translation2d(48,24)))
+                .setConstantHeading(0);
 
         PathChain chain = new PathChain(straight);
 
@@ -58,7 +70,7 @@ public class FollowPathExample extends LinearOpMode {
 
         follower.followPath(chain);
 
-        while (opModeIsActive() && follower.isBusy()) {
+        while (opModeIsActive()) {
             follower.update();
 
             Pose2d pose = localization.getPose();

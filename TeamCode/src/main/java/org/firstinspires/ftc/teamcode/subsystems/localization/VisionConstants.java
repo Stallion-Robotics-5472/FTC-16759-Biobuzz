@@ -45,7 +45,7 @@ public final class VisionConstants {
      * The sample defaults below are for goBILDA's reference build; measure and
      * replace them for your robot.
      */
-    public static final double PINPOINT_X_OFFSET = -76.53;
+    public static final double PINPOINT_X_OFFSET = 76.53;
     public static final double PINPOINT_Y_OFFSET = -64.54;
     /**
      * The unit the two offsets above are written in. Change this if you measured

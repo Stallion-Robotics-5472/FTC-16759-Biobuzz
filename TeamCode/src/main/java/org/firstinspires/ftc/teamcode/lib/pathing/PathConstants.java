@@ -39,16 +39,16 @@ public final class PathConstants {
     public static final DcMotorSimple.Direction BACK_RIGHT_DIRECTION = DcMotorSimple.Direction.REVERSE;
 
     // ----- Translational controller: pulls the robot onto the path (per inch) -----
-    public static final double TRANSLATIONAL_kP = 0.04;
+    public static final double TRANSLATIONAL_kP = 0.05;
     public static final double TRANSLATIONAL_kI = 0.0;
-    public static final double TRANSLATIONAL_kD = 0.010;
+    public static final double TRANSLATIONAL_kD = 0.009;
     public static final double TRANSLATIONAL_kF = 0.0;
 
     // ----- Drive controller: moves the robot along the path (per inch remaining) -----
-    public static final double DRIVE_kP = 0.040;
+    public static final double DRIVE_kP = 0.000000000000000001;
     public static final double DRIVE_kI = 0.0;
-    public static final double DRIVE_kD = 0.010;
-    public static final double DRIVE_kF = 0.0;
+    public static final double DRIVE_kD = 0.5;
+    public static final double DRIVE_kF = -0.2;
 
     /**
      * Heading controller.
@@ -97,14 +97,14 @@ public final class PathConstants {
      * Used by both the path follower and DriveSubsystem's heading lock, so a
      * feedforward means the same thing whichever is steering.
      */
-    public static final double TURN_POWER_PER_RAD_PER_SEC = 0.167;
+    public static final double TURN_POWER_PER_RAD_PER_SEC = 0.254;
 
     /**
      * Ceiling on the turn command while a heading is being held. Leaving headroom
      * below 1.0 keeps part of the power budget for translation, so locking onto a
      * target does not stop the robot moving.
      */
-    public static final double MAX_HEADING_LOCK_TURN = 0.8;
+    public static final double MAX_HEADING_LOCK_TURN = 3.95;
 
     /**
      * Centripetal scaling. The centripetal correction magnitude is
@@ -123,13 +123,13 @@ public final class PathConstants {
      * Tune up (higher) if the robot overshoots path endpoints; down if it
      * starts braking too far out.
      */
-    public static final double ZERO_POWER_DECEL_RATE = 30.0;   // inches/sec²
+    public static final double ZERO_POWER_DECEL_RATE = 106.9;   // inches/sec²
 
     /**
      * Approximate top speed under full drive PID output (inches/sec).
      * Used to normalize the deceleration feedforward to [0, 1].
      */
-    public static final double MAX_ROBOT_SPEED = 50.0;          // inches/sec
+    public static final double MAX_ROBOT_SPEED = 41.5;          // inches/sec
 
     // ----- Completion tolerances -----
     /** Position tolerance to consider the final path finished (inches). */

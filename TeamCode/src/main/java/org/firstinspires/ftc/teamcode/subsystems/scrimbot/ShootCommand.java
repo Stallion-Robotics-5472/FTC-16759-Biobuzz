@@ -44,6 +44,7 @@ public class ShootCommand extends Command {
     @Override
     public void initialize() {
         shooter.setTPS(target);
+        timer.reset();
     }
 
     @Override
@@ -51,7 +52,8 @@ public class ShootCommand extends Command {
         trim();
         shooter.setGate(open);
 
-        if (shooter.getShooter().isReady() && aligned.getAsBoolean()){
+        if (aligned.getAsBoolean()){
+//        if (shooter.getShooter().isReady() && aligned.getAsBoolean()){
             intake.setIntake(1);
         }
     }

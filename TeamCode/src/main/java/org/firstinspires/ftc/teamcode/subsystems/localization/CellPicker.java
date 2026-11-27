@@ -11,13 +11,13 @@ public final class CellPicker {
     * coords assigned by cartesian plane */
     public enum Side { NEAREST, AUDIENCE, FAR }
     public static final Translation2d RED_AUDIENCE =
-            new Translation2d(17.2, -12.75);
+            new Translation2d(-17.2, 12.75);
     public static final Translation2d RED_FAR =
             new Translation2d(17.2, 12.75);
     public static final Translation2d BLUE_AUDIENCE =
             new Translation2d(-17.2, -12.75);
     public static final Translation2d BLUE_FAR =
-            new Translation2d(-17.2, 12.75);
+            new Translation2d(17.2, -12.75);
 
 
     public static Translation2d select(Alliance alliance, Side side, Pose2d robot) {

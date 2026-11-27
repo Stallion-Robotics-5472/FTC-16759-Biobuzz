@@ -43,7 +43,7 @@ public class SlotbotTeleOp extends CommandOpMode {
 
         register(intake, shooter, drive);
 
-        drive.getLocalization().setStartingPose(new Pose2d(0, 0, new Rotation2d(Math.toRadians(90))));
+        drive.getLocalization().setStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(0)));
 
         setDefaultCommand(drive, new RunCommand(() -> {
             double scale = gamepad1.right_bumper ? slow : 1.0;
@@ -98,8 +98,8 @@ public class SlotbotTeleOp extends CommandOpMode {
                 () -> gamepad1.left_stick_x * slow,
                 () -> alliance,
                 () -> side
-        ).holdUntilInterrupted().withShooterOffset(Math.PI);
-        whileHeld(() -> gamepad1.left_bumper, aim);
+        ).withShooterOffset(Math.PI);
+        whenPressed(() -> gamepad1.left_bumper, aim);
     }
 
     @Override
@@ -136,6 +136,7 @@ public class SlotbotTeleOp extends CommandOpMode {
         shooter.addTelemetry(telemetry);
         drive.addTelemetry(telemetry);
         telemetry.addData("c", getScheduler().getScheduledCommands());
+        telemetry.addData("target", aim.getTarget());
     }
 
     /*This is the stop*/

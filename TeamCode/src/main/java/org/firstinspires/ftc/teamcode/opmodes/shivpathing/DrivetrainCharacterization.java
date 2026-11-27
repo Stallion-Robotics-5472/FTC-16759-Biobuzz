@@ -62,7 +62,7 @@ public class DrivetrainCharacterization extends LinearOpMode {
     // ----- Safety limits. A characterization run must not end in a wall. -----
 
     /** Abort the straight-line test if the robot travels further than this. */
-    private static final double MAX_TRAVEL_IN = 108.0;
+    private static final double MAX_TRAVEL_IN = 108;
     /** Stop accelerating once this far out, leaving room to coast. */
     private static final double ACCEL_DISTANCE_IN = 48.0;
     /** Give up on reaching a plateau after this long. */
@@ -73,7 +73,7 @@ public class DrivetrainCharacterization extends LinearOpMode {
     private static final double STOPPED_SPEED_IN_S = 1.0;
 
     /** How long to hold full turn power, to be sure the turn rate has settled. */
-    private static final double TURN_HOLD_S = 1.6;
+    private static final double TURN_HOLD_S = 10.0;
     /** Only the last part of the turn is averaged -- the rest is spin-up. */
     private static final double TURN_SETTLE_S = 0.6;
     /** Turn rate that counts as "it is definitely rotating" (rad/sec). */
