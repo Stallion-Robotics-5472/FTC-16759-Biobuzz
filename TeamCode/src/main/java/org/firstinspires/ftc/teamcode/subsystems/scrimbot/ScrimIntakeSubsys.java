@@ -11,11 +11,12 @@ import org.firstinspires.ftc.teamcode.lib.command.SubsystemBase;
 
 public class ScrimIntakeSubsys extends SubsystemBase {
     DcMotor intake;
-//    Servo flower;
+//    DcMotorEx flower;
     public ScrimIntakeSubsys(HardwareMap hardwareMap){
         intake = hardwareMap.get(DcMotor.class, "intake");
-//        flower = hardwareMap.get(Servo.class, "flower");
+//        flower = hardwareMap.get(DcMotorEx.class, "flower");
         intake.setDirection(DcMotorSimple.Direction.REVERSE);
+//        flower.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }
 
     @Override
@@ -23,7 +24,7 @@ public class ScrimIntakeSubsys extends SubsystemBase {
 
     }
     public void setIntake(double power){ intake.setPower(power); }
-//    public void setFlower(double pos){ flower.setPosition(pos); }
+//    public void setFlower(int target){ flower.setTargetPosition(target); }
     public void addTelemetry(Telemetry telemetry){}
     public DcMotor getIntake() { return intake; }
     public void stop() { intake.setPower(0); }

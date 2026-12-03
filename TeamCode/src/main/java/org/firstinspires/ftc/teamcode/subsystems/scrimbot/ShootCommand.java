@@ -76,4 +76,6 @@ public class ShootCommand extends Command {
         telemetry.addData("Spun Up", shooter.getShooter().isReady());
         telemetry.addData("Target", target);
     }
+
+    public double getTarget(){ return target; }
 }

@@ -53,8 +53,12 @@ public class FollowPathExample extends LinearOpMode {
                 .setConstantHeading(0);
         Path turn = new Path(new BezierCurve(
                 new Translation2d(0, 0),
-                new Translation2d(96, 0)))
+                new Translation2d(48, 0)))
                 .setLinearHeading(0, Math.toRadians(90));
+        Path back = new Path(new BezierCurve(
+                new Translation2d(48,0),
+                new Translation2d(0,0)))
+                .setConstantHeading(Math.toRadians(90));
         Path curve = new Path(new BezierCurve(
                 new Translation2d(0, 0),
                 new Translation2d(24, 0),
@@ -62,7 +66,7 @@ public class FollowPathExample extends LinearOpMode {
                 new Translation2d(48,24)))
                 .setConstantHeading(0);
 
-        PathChain chain = new PathChain(straight);
+        PathChain chain = new PathChain(curve);
 
         telemetry.addLine("Path follower ready. Press play.");
         telemetry.update();

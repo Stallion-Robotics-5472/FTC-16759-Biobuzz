@@ -28,9 +28,12 @@ public class SlotbotTeleOp extends CommandOpMode {
     boolean absolute = true;
     double gateOpen = 0.21;
     double gateClosed = 0.26;
-    double flowerUp = 0;
-    double flowerDown = 0;
+    double oppaDown = 0;
+    double oppaUp = 0.5;
+    int flowerUp = 0;
+    int flowerDown = 0;
     boolean lastY = false;
+    boolean lastB = false;
     ShootCommand shootCommand;
     AimAtCellCommand aim;
     CellPicker.Side side = CellPicker.Side.NEAREST;
@@ -43,13 +46,15 @@ public class SlotbotTeleOp extends CommandOpMode {
 
         register(intake, shooter, drive);
 
-        drive.getLocalization().setStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(0)));
+        drive.getLocalization().setStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(-90)));
 
         setDefaultCommand(drive, new RunCommand(() -> {
             double scale = gamepad1.right_bumper ? slow : 1.0;
 
+
             whenPressed(() -> gamepad2.options,
                     Commands.runOnce(() -> drive.resetHeadingController()));
+
 
             if (absolute){
                 drive.driveDriverRelative(
@@ -71,14 +76,18 @@ public class SlotbotTeleOp extends CommandOpMode {
             double intakeSpeed = gamepad1.left_trigger > 0.2 ? 1.0 : 0;
             intakeSpeed = gamepad2.left_trigger > 0.5 ? -1.0 : intakeSpeed;
             double flowerPos = gamepad2.y && !lastY ? flowerDown : flowerUp;
-            lastY = gamepad2.options;
+            lastY = gamepad2.y;
 //            intake.setFlower(flowerPos);
             intake.setIntake(intakeSpeed);
         }, intake).withName("IntakeControl"));
 
+
         setDefaultCommand(shooter, new RunCommand(() -> {
-            shooter.setTPS(0);
+            shooter.setOppa(gamepad2.b && !lastB ? oppaUp : oppaDown);
+//            lastB = gamepad2.b;
+            shooter.setTPS(shootCommand.getTarget());
         }, shooter).withName("ShooterControl"));
+
 
         shootCommand = new ShootCommand(
                 intake,
@@ -106,6 +115,7 @@ public class SlotbotTeleOp extends CommandOpMode {
     public void onStart() {
         shooter.setGate(gateClosed);
 //        intake.setFlower(flowerUp);
+        shooter.setOppa(oppaDown);
     }
 
     @Override

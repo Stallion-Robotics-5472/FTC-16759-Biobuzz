@@ -39,16 +39,16 @@ public final class PathConstants {
     public static final DcMotorSimple.Direction BACK_RIGHT_DIRECTION = DcMotorSimple.Direction.REVERSE;
 
     // ----- Translational controller: pulls the robot onto the path (per inch) -----
-    public static final double TRANSLATIONAL_kP = 0.05;
+    public static final double TRANSLATIONAL_kP = 0.075; //0.0952
     public static final double TRANSLATIONAL_kI = 0.0;
-    public static final double TRANSLATIONAL_kD = 0.009;
+    public static final double TRANSLATIONAL_kD = 0.01; //0.0445
     public static final double TRANSLATIONAL_kF = 0.0;
 
     // ----- Drive controller: moves the robot along the path (per inch remaining) -----
-    public static final double DRIVE_kP = 0.000000000000000001;
+    public static final double DRIVE_kP = 0.1;
     public static final double DRIVE_kI = 0.0;
-    public static final double DRIVE_kD = 0.5;
-    public static final double DRIVE_kF = -0.2;
+    public static final double DRIVE_kD = 0;
+    public static final double DRIVE_kF = 0;
 
     /**
      * Heading controller.
@@ -67,9 +67,9 @@ public final class PathConstants {
      * it to stop the overshoot that follows.
      */
     // ----- Heading controller: holds the target heading (per radian) -----
-    public static final double HEADING_kP = 0.30;
+    public static final double HEADING_kP = 0.75 ;
     public static final double HEADING_kI = 0.0;
-    public static final double HEADING_kD = 0.08;
+    public static final double HEADING_kD = 0.02;
     public static final double HEADING_kF = 0.0;
 
     /**
@@ -123,13 +123,13 @@ public final class PathConstants {
      * Tune up (higher) if the robot overshoots path endpoints; down if it
      * starts braking too far out.
      */
-    public static final double ZERO_POWER_DECEL_RATE = 106.9;   // inches/sec²
+    public static final double ZERO_POWER_DECEL_RATE = 145;   // inches/sec²
 
     /**
      * Approximate top speed under full drive PID output (inches/sec).
      * Used to normalize the deceleration feedforward to [0, 1].
      */
-    public static final double MAX_ROBOT_SPEED = 41.5;          // inches/sec
+    public static final double MAX_ROBOT_SPEED = 40;          // inches/sec
 
     // ----- Completion tolerances -----
     /** Position tolerance to consider the final path finished (inches). */
