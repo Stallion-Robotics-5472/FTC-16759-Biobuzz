@@ -40,11 +40,11 @@ public class Flywheel {
     public void setTPS(double target){
         this.target = target;
         error = target - shooter.getVelocity();
-        if (shooter.getVelocity() < target-stopBoostRange){
-            shooter.setPower(0.75);
-        } else {
+//        if (shooter.getVelocity() < target-stopBoostRange){
+//            shooter.setPower(0.75);
+//        } else {
             shooter.setVelocity(target);
-        }
+//        }
     }
 
     public void updateParameters(double kPchange, double kDchange, double kFchange, double boostRangeChange){

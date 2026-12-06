@@ -18,8 +18,8 @@ public class ScrimShooterSubsys extends SubsystemBase {
         shooter = new Flywheel(hardwareMap,
                 "shooter",
                 250,
-                0.24,
-                20,
+                0.25,
+                10,
                 200,
                 false);
         gate = hardwareMap.get(Servo.class, "gate");

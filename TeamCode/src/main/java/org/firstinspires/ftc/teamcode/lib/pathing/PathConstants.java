@@ -39,9 +39,9 @@ public final class PathConstants {
     public static final DcMotorSimple.Direction BACK_RIGHT_DIRECTION = DcMotorSimple.Direction.REVERSE;
 
     // ----- Translational controller: pulls the robot onto the path (per inch) -----
-    public static final double TRANSLATIONAL_kP = 0.075; //0.0952
+    public static final double TRANSLATIONAL_kP = 0.07; //0.0952
     public static final double TRANSLATIONAL_kI = 0.0;
-    public static final double TRANSLATIONAL_kD = 0.01; //0.0445
+    public static final double TRANSLATIONAL_kD = 0.03; //0.0445
     public static final double TRANSLATIONAL_kF = 0.0;
 
     // ----- Drive controller: moves the robot along the path (per inch remaining) -----
@@ -135,7 +135,7 @@ public final class PathConstants {
     /** Position tolerance to consider the final path finished (inches). */
     public static final double END_TRANSLATION_TOLERANCE = 1.0;
     /** Heading tolerance to consider finished (radians). */
-    public static final double END_HEADING_TOLERANCE = Math.toRadians(2.0);
+    public static final double END_HEADING_TOLERANCE = Math.toRadians(1.5);
     /** Speed below which the robot is considered settled (inches/second). */
     public static final double END_VELOCITY_TOLERANCE = 2.0;
 

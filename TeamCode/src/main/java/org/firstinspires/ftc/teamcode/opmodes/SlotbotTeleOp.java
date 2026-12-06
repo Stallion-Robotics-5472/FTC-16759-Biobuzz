@@ -27,11 +27,12 @@ public class SlotbotTeleOp extends CommandOpMode {
     private Alliance alliance = Alliance.RED;
     boolean absolute = true;
     double gateOpen = 0.21;
-    double gateClosed = 0.26;
+    double gateClosed = 0.27;
     double oppaDown = 0;
     double oppaUp = 0.5;
-    int flowerUp = 0;
-    int flowerDown = 0;
+    int flowerUp = 50;
+    int flowerDown = -100;
+    double target = 1120;
     boolean lastY = false;
     boolean lastB = false;
     ShootCommand shootCommand;
@@ -46,21 +47,19 @@ public class SlotbotTeleOp extends CommandOpMode {
 
         register(intake, shooter, drive);
 
-        drive.getLocalization().setStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(-90)));
+        drive.getLocalization().setStartingPose(new Pose2d(52.1, 63.3, Rotation2d.fromDegrees(90)));
 
         setDefaultCommand(drive, new RunCommand(() -> {
             double scale = gamepad1.right_bumper ? slow : 1.0;
 
-
-            whenPressed(() -> gamepad2.options,
+            whenPressed(() -> gamepad1.options,
                     Commands.runOnce(() -> drive.resetHeadingController()));
-
 
             if (absolute){
                 drive.driveDriverRelative(
+                        -gamepad1.left_stick_x * scale,
                         gamepad1.left_stick_y * scale,
-                        gamepad1.left_stick_x * scale,
-                        gamepad1.right_stick_x * scale,
+                        -gamepad1.right_stick_x * scale,
                     alliance);}
             else {
                 drive.driveRobotCentric(
@@ -74,10 +73,10 @@ public class SlotbotTeleOp extends CommandOpMode {
 
         setDefaultCommand(intake, new RunCommand(() -> {
             double intakeSpeed = gamepad1.left_trigger > 0.2 ? 1.0 : 0;
-            intakeSpeed = gamepad2.left_trigger > 0.5 ? -1.0 : intakeSpeed;
-            double flowerPos = gamepad2.y && !lastY ? flowerDown : flowerUp;
-            lastY = gamepad2.y;
-//            intake.setFlower(flowerPos);
+            intakeSpeed = gamepad1.left_bumper ? -1.0 : intakeSpeed;
+            int flowerPos = gamepad2.y && !lastY ? flowerDown : flowerUp;
+//            lastY = gamepad2.y;
+            intake.setFlower(flowerPos);
             intake.setIntake(intakeSpeed);
         }, intake).withName("IntakeControl"));
 
@@ -85,21 +84,26 @@ public class SlotbotTeleOp extends CommandOpMode {
         setDefaultCommand(shooter, new RunCommand(() -> {
             shooter.setOppa(gamepad2.b && !lastB ? oppaUp : oppaDown);
 //            lastB = gamepad2.b;
-            shooter.setTPS(shootCommand.getTarget());
+            shooter.setTPS(1000);
         }, shooter).withName("ShooterControl"));
 
+        whenPressed(() -> gamepad2.dpad_up,
+                Commands.runOnce(() -> target += 10));
+        whenPressed(() -> gamepad2.dpad_down,
+                Commands.runOnce(() -> target -= 10));
 
         shootCommand = new ShootCommand(
                 intake,
                 shooter,
                 gateOpen,
                 gateClosed,
-                () -> gamepad2.right_trigger > 0.25,
+                target,
+                () -> gamepad1.right_trigger > 0.25,
                 () -> gamepad2.dpad_down,
                 () -> gamepad2.dpad_up,
                 () -> aim.isFinished()
         );
-        whileHeld(() -> gamepad2.right_trigger > 0.25, shootCommand);
+        whileHeld(() -> gamepad1.right_trigger > 0.25, shootCommand);
 
         aim = new AimAtCellCommand(
                 drive,
@@ -108,7 +112,7 @@ public class SlotbotTeleOp extends CommandOpMode {
                 () -> alliance,
                 () -> side
         ).withShooterOffset(Math.PI);
-        whenPressed(() -> gamepad1.left_bumper, aim);
+        whenPressed(() -> gamepad1.right_bumper, aim);
     }
 
     @Override
@@ -132,6 +136,8 @@ public class SlotbotTeleOp extends CommandOpMode {
                     Commands.runOnce(() -> absolute = false));
             whenPressed(() -> gamepad1.dpad_down && opModeInInit(),
                     Commands.runOnce(() -> absolute = true));
+
+            drive.getLocalization().setStartingPose(new Pose2d(52.1, 63.3, Rotation2d.fromDegrees(90)));
 
 
             telemetry.addLine("Select the Alliance: B for Red, X for Blue");

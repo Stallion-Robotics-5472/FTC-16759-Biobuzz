@@ -12,7 +12,7 @@ public class ShootCommand extends Command {
     ScrimShooterSubsys shooter;
     double open;
     double closed;
-    double target = 1130;
+    double target = 0;
     BooleanSupplier requested;
     BooleanSupplier trimDown;
     BooleanSupplier trimUp;
@@ -24,6 +24,7 @@ public class ShootCommand extends Command {
                         ScrimShooterSubsys shooter,
                         double open,
                         double closed,
+                        double target,
                         BooleanSupplier requested,
                         BooleanSupplier trimDown,
                         BooleanSupplier trimUp,
@@ -32,6 +33,7 @@ public class ShootCommand extends Command {
         this.shooter = shooter;
         this.open = open;
         this.closed = closed;
+        this.target = target;
         this.requested = requested;
         this.trimDown = trimDown;
         this.trimUp = trimUp;
@@ -49,11 +51,9 @@ public class ShootCommand extends Command {
 
     @Override
     public void execute() {
-        trim();
         shooter.setGate(open);
-
-        if (aligned.getAsBoolean()){
-//        if (shooter.getShooter().isReady() && aligned.getAsBoolean()){
+        shooter.setTPS(1130);
+        if (timer.milliseconds() > 900) {
             intake.setIntake(1);
         }
     }
@@ -63,12 +63,9 @@ public class ShootCommand extends Command {
         shooter.setGate(closed);
     }
 
-    private void trim() {
-        if (trimUp.getAsBoolean() && !lastTrimUp) {
-            target += 50;
-        } else if (trimDown.getAsBoolean() && !lastTrimDown) {
-            target -= 50;
-        }
+    void trim(){
+        if (trimUp.getAsBoolean()) { target += 10; }
+        if (trimDown.getAsBoolean()) { target -= 10; }
     }
 
     public void addTelemetry(Telemetry telemetry){
